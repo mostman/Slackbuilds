@@ -58,7 +58,7 @@ PRGNAM=kodi
 SRCNAM=xbmc
 CODNAM=Omega
 VERSION=${VERSION:-21.3}
-BUILD=${BUILD:-5}
+BUILD=${BUILD:-6}
 TAG=${TAG:-_SLse}
 
 # Use llvm/clang, for a faster build
@@ -201,7 +201,7 @@ patch -p1 < $CWD/giflib6.patch
 # kodi might not build all the addons.
 if [ "${FFMPEG:-yes}" == "yes" ]; then
   OPT_FFMPEG="ON"
-  FFMPEG_VER="6.1.6"
+  FFMPEG_VER="6.1.7"
   if [ -f ${CWD}/ffmpeg/ffmpeg-${FFMPEG_VER}.tar.xz ]; then
     echo "++"
     echo "|| FFMPEG ${FFMPEG_VER} in chache..."
@@ -212,15 +212,15 @@ if [ "${FFMPEG:-yes}" == "yes" ]; then
     echo "++"
     wget https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VER}.tar.xz -P ${CWD}/ffmpeg/
   fi
-  # As ffmpeg 6.0.1 is not working on Slackware current (15.1)
+  # As ffmpeg 6.0.1 is not working on Slackware current (16.0)
   # We tell kodi to use a newer version we know works.
-  # Plus side is that ffmpeg v6.1.6 also can decode hevc/h265 in GMB (Without X11)
+  # Plus side is that ffmpeg v6.1.7 also can decode hevc/h265 in GMB (Without X11)
   # Thanks to Ponce Slackbuilds scripts for current.
   echo 'LIBNAME=ffmpeg' > tools/depends/target/ffmpeg/FFMPEG-VERSION
   echo 'VERSION=${FFMPEG_VER}' >> tools/depends/target/ffmpeg/FFMPEG-VERSION
   echo 'ARCHIVE=$(LIBNAME)-$(VERSION).tar.xz' >> tools/depends/target/ffmpeg/FFMPEG-VERSION
   # FFMPEG v6.1.6 SHA512 checksum
-  echo 'SHA512=3fdc98fb582d8ffc537848277e603917920d300a91b095a87190f89d8a6ba6f0d3e6a76172393662a38a26a58b42da0bd4843c2bd3d990ebf136b7b7084d5864' >> tools/depends/target/ffmpeg/FFMPEG-VERSION
+  echo 'SHA512=669018f4bbd6470dcef19859af6a2406aa02706d42e88109e47ef3312ae3450ac79068269defb67c97060015999a6841453d352e4f96d52daa2d5423084b9ec1' >> tools/depends/target/ffmpeg/FFMPEG-VERSION
   FFMPEGURL="-DFFMPEG_URL=$CWD/ffmpeg/ffmpeg-${FFMPEG_VER}.tar.xz"
 else
   OPT_FFMPEG="OFF"
