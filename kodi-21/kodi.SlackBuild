@@ -219,7 +219,7 @@ if [ "${FFMPEG:-yes}" == "yes" ]; then
   echo 'LIBNAME=ffmpeg' > tools/depends/target/ffmpeg/FFMPEG-VERSION
   echo 'VERSION=${FFMPEG_VER}' >> tools/depends/target/ffmpeg/FFMPEG-VERSION
   echo 'ARCHIVE=$(LIBNAME)-$(VERSION).tar.xz' >> tools/depends/target/ffmpeg/FFMPEG-VERSION
-  # FFMPEG v6.1.6 SHA512 checksum
+  # FFMPEG v6.1.7 SHA512 checksum
   echo 'SHA512=669018f4bbd6470dcef19859af6a2406aa02706d42e88109e47ef3312ae3450ac79068269defb67c97060015999a6841453d352e4f96d52daa2d5423084b9ec1' >> tools/depends/target/ffmpeg/FFMPEG-VERSION
   FFMPEGURL="-DFFMPEG_URL=$CWD/ffmpeg/ffmpeg-${FFMPEG_VER}.tar.xz"
 else
